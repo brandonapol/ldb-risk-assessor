@@ -23,7 +23,7 @@ const SRC = {
     url: "https://flowingdata.com/2018/12/21/old-christmas-songs-get-all-the-play-time/",
   },
   fte: {
-    label: "Which Christmas Songs You're Most Likely To Hear On The Radio (FiveThirtyEight)",
+    label: "Which Christmas Songs You’re Most Likely To Hear On The Radio (FiveThirtyEight)",
     url: "https://fivethirtyeight.com/features/which-christmas-songs-youre-most-likely-to-hear-on-the-radio",
   },
   wash: {
@@ -31,7 +31,7 @@ const SRC = {
     url: "https://en.wikipedia.org/wiki/The_Little_Drummer_Boy",
   },
   retail: {
-    label: "When should stores start playing Christmas music? (Fox / Macy's, Soundtrack Your Brand)",
+    label: "When should stores start playing Christmas music? (Fox / Macy’s, Soundtrack Your Brand)",
     url: "https://www.fox5atlanta.com/news/when-should-stores-start-playing-christmas-music-how-retailers-decide",
   },
   playnetwork: {
@@ -66,7 +66,7 @@ export const PRIORS = {
     lo: 11,
     hi: 14,
     grade: "measured",
-    basis: "1,510 songs logged over 122 hours of New York's WLTW holiday format.",
+    basis: "1,510 songs logged over 122 hours of New York’s WLTW holiday format.",
     sources: [SRC.wltw],
   },
   ldbShareRadio: {
@@ -98,7 +98,7 @@ export const PRIORS = {
     hi: 0.012,
     grade: "assumed",
     basis:
-      "Background-music libraries run hundreds of tracks deep and lean secular and upbeat, so the song is diluted relative to radio's ~80-song rotation.",
+      "Background-music libraries run hundreds of tracks deep and lean secular and upbeat, so the song is diluted relative to radio’s ~80-song rotation.",
     sources: [SRC.playnetwork],
   },
   venueHolidayScale: {
@@ -109,7 +109,7 @@ export const PRIORS = {
     hi: 1.5,
     grade: "assumed",
     basis:
-      "Per-venue shares are anchored on PlayNetwork clients running 25 to 50% holiday music and Macy's running 100% from Black Friday. This multiplier carries the uncertainty in those anchors.",
+      "Per-venue shares are anchored on PlayNetwork clients running 25 to 50% holiday music and Macy’s running 100% from Black Friday. This multiplier carries the uncertainty in those anchors.",
     sources: [SRC.playnetwork, SRC.retail],
   },
   holidayTvPerHour: {
@@ -160,7 +160,7 @@ export const PRIORS = {
     hi: 0.015,
     grade: "assumed",
     basis:
-      "Sidewalk speakers, a neighbour's lights show, a coworker humming. Scaled by the density of music-playing venues around you from OpenStreetMap.",
+      "Sidewalk speakers, a neighbour’s lights show, a coworker humming. Scaled by the density of music-playing venues around you from OpenStreetMap.",
     sources: [],
   },
   countryUncertainty: {
@@ -247,8 +247,8 @@ export const CHANNELS: readonly Channel[] = [
   { id: "bars", label: "Bars and pubs", hint: "Mostly safe, mostly", kind: "venue", holidayShare: 0.12, unit: "h/week", max: 20, step: 0.5, group: "Out and about" },
   { id: "gym", label: "Gym", hint: "Rarely festive, never zero", kind: "venue", holidayShare: 0.08, unit: "h/week", max: 15, step: 0.5, group: "Out and about" },
   { id: "work", label: "Working where holiday music plays", hint: "Retail, restaurant or office with the speakers on", kind: "venue", holidayShare: 0.6, unit: "h/week", max: 50, step: 1, group: "Out and about" },
-  { id: "radio", label: "All-Christmas radio", hint: "In the car, at the dentist, at grandma's", kind: "radio", holidayShare: 1, unit: "h/week", max: 30, step: 0.25, group: "Listening and watching" },
-  { id: "playlists", label: "Someone's holiday playlist", hint: "Home, carpool, office speaker, parties", kind: "playlist", holidayShare: 1, unit: "h/week", max: 40, step: 0.5, group: "Listening and watching" },
+  { id: "radio", label: "All-Christmas radio", hint: "In the car, at the dentist, at grandma’s", kind: "radio", holidayShare: 1, unit: "h/week", max: 30, step: 0.25, group: "Listening and watching" },
+  { id: "playlists", label: "Someone’s holiday playlist", hint: "Home, carpool, office speaker, parties", kind: "playlist", holidayShare: 1, unit: "h/week", max: 40, step: 0.5, group: "Listening and watching" },
   { id: "holidayTv", label: "Holiday movies and specials", hint: "Soundtracks are a minefield", kind: "holidayTv", holidayShare: 1, unit: "h/week", max: 30, step: 0.5, group: "Listening and watching" },
   { id: "tv", label: "Other TV with ads, and scrolling", hint: "Seasonal ads and short-video audio", kind: "tv", holidayShare: 1, unit: "h/week", max: 50, step: 1, group: "Listening and watching" },
   { id: "services", label: "Church services", hint: "Including the ones before the deadline only", kind: "service", holidayShare: 1, unit: "left this season", max: 12, step: 1, group: "Events" },
@@ -312,13 +312,13 @@ export const COUNTRIES: Record<string, Country> = {
   us: { name: "United States", factor: 1, note: "Home turf. Every other number here is measured or anchored in the US." },
   ca: { name: "Canada", factor: 0.95, note: "Same radio formats and retail chains as the US." },
   ph: { name: "Philippines", factor: 1, note: "Christmas music runs from September, so the season is saturated." },
-  es: { name: "Spain", factor: 0.9, note: "Raphael's El Tamborilero is a national standard." },
+  es: { name: "Spain", factor: 0.9, note: "Raphael’s El Tamborilero is a national standard." },
   mx: { name: "Mexico", factor: 0.7, note: "El Niño del Tambor is a seasonal staple across Latin America." },
   gb: { name: "United Kingdom", factor: 0.55, note: "UK rotations favour Wham!, Slade and Mariah; the Bowie/Crosby duet is the main threat." },
   ie: { name: "Ireland", factor: 0.55, note: "Rotation similar to the UK." },
   au: { name: "Australia", factor: 0.5, note: "Shorter, lighter in-store holiday rotation." },
   nz: { name: "New Zealand", factor: 0.5, note: "Shorter, lighter in-store holiday rotation." },
-  de: { name: "Germany", factor: 0.5, note: "Europe's heaviest Christmas radio airplay, but the song is a small part of it." },
+  de: { name: "Germany", factor: 0.5, note: "Europe’s heaviest Christmas radio airplay, but the song is a small part of it." },
   at: { name: "Austria", factor: 0.5, note: "Rotation similar to Germany." },
   ch: { name: "Switzerland", factor: 0.45, note: "Rotation similar to Germany." },
   nl: { name: "Netherlands", factor: 0.45, note: "English-language pop Christmas rotation." },
@@ -345,7 +345,7 @@ export const countryFor = (code: string | null): Country =>
 export const BENCHMARK = {
   winnerShareLow: 0.24,
   winnerShareHigh: 0.28,
-  note: "Share of players on the official site's results wall who survived, 2015 and 2016.",
+  note: "Share of players on the official site’s results wall who survived, 2015 and 2016.",
   source: SRC.ldbc,
 } as const;
 

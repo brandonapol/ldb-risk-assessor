@@ -97,7 +97,7 @@ const deadlineText = (rule: EndRule): string =>
   rule === "official" ? "11:59 pm on December 23" : "midnight after Christmas Eve";
 
 const heroLabel = (status: SeasonStatus, rule: EndRule, name: string): string => {
-  const who = name ? `${name}'s chance` : "Your chance";
+  const who = name ? `${name}’s chance` : "Your chance";
   const start = shortDate(status.season.start);
   if (status.phase === "before") return `The game starts ${start}. ${who} of being knocked out over the full season`;
   if (status.phase === "after") return `This season is over. ${who} of being knocked out next season (starts ${start})`;
@@ -215,15 +215,15 @@ const renderMap = (s: State, d: Derived): void => {
   map.invalidateSize();
   if (!layer) return;
   layer.clearLayers();
+  const ring = cssVar("--marker-outline");
   L.circle([s.place.lat, s.place.lon], {
     radius: s.radius,
-    color: cssVar("--text-secondary"),
+    color: ring,
     weight: 1,
     dashArray: "4 4",
     fill: false,
     interactive: false,
   }).addTo(layer);
-  const ring = cssVar("--surface-1");
   (s.venues ?? []).slice(0, 2500).forEach((v) => {
     const risk = venueRisk(v, d);
     const type = VENUE_TYPES[v.type];
@@ -233,14 +233,14 @@ const renderMap = (s: State, d: Derived): void => {
       (v.type === "church"
         ? `About ${pct1(risk)} per ordinary service; pageants and concerts are far riskier.`
         : `${type.dwellMinutes} min here: about ${pct1(risk)} chance of a knockout.`);
-    L.circleMarker([v.lat, v.lon], { radius: 6, color: ring, weight: 2, fillColor: fill, fillOpacity: 1 })
+    L.circleMarker([v.lat, v.lon], { radius: 6, color: ring, weight: 1, fillColor: fill, fillOpacity: 1 })
       .bindPopup(popup)
       .addTo(layer as L.LayerGroup);
   });
   L.circleMarker([s.place.lat, s.place.lon], {
-    radius: 7,
-    color: cssVar("--surface-1"),
-    weight: 3,
+    radius: 8,
+    color: ring,
+    weight: 2,
     fillColor: cssVar("--accent"),
     fillOpacity: 1,
     interactive: false,
@@ -358,6 +358,16 @@ const render = (): void => {
   renderMap(state, d);
   renderQuick(d);
   history.replaceState(null, "", toHash(state));
+  announce(`${pct(d.result.pOut)} chance of being knocked out. ${verdict(d.result.pOut)}`);
+};
+
+let announceTimer: number | undefined;
+
+const announce = (text: string): void => {
+  window.clearTimeout(announceTimer);
+  announceTimer = window.setTimeout(() => {
+    $("live").textContent = text;
+  }, 900);
 };
 
 const update = (patch: Partial<State>): void => {
@@ -382,9 +392,9 @@ const loadPlace = async (place: Place, radius: number): Promise<void> => {
         ? `Found ${venues.length} mapped places around ${place.label}.`
         : `Nothing mapped around ${place.label}. Try a bigger radius.`,
     );
-  } catch (e) {
+  } catch {
     setStatus(
-      `Could not reach OpenStreetMap (${e instanceof Error ? e.message : "network error"}). Your estimate still uses the country and your habits; try again in a minute.`,
+      "Could not load nearby places from OpenStreetMap. Your estimate still uses your country and habits. Try again in a minute.",
       true,
     );
   }
@@ -412,7 +422,7 @@ const search = async (query: string): Promise<void> => {
   try {
     const place = await searchPlace(query);
     if (!place) {
-      setStatus(`Could not find "${query}". Try adding a city or country.`, true);
+      setStatus(`Could not find “${query}”. Try adding a city or country.`, true);
       return;
     }
     await loadPlace(place, state.radius);
@@ -502,7 +512,7 @@ every term × country multiplier × seasonal ramp</div>
     ${sourceLink(SOURCES.ldbc)}, where the organiser reported 24% of players surviving in 2015 and 28% in 2016,
     so ${benchLo} to ${benchHi} knocked out. Run over a full season for the Typical US profile, this model gives
     <strong>${pct(reference.pOut)}</strong> (80% range ${pct(reference.lo)} to ${pct(reference.hi)}), so the
-    benchmark sits inside the model's range but the central estimate may run a little hot. The measured and
+    benchmark sits inside the model’s range but the central estimate may run a little hot. The measured and
     derived parameters were fixed first; the assumed ones were then chosen inside their plausible ranges with this
     benchmark in view, so the agreement is a sanity check, not an independent test. The benchmark is soft too:
     players who report are volunteers, and losers may be keener to tell the story.</p>
