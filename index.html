@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Drummer Boy Risk Assessor</title>
+    <meta name="description" content="How likely are you to get knocked out of the Little Drummer Boy Challenge, based on where you are and how you spend December?" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='10' rx='12' ry='5' fill='%23f7f4ee' stroke='%231c1b19' stroke-width='2'/%3E%3Cpath d='M4 10v12c0 2.8 5.4 5 12 5s12-2.2 12-5V10' fill='%23b3261e' stroke='%231c1b19' stroke-width='2'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="eyebrow">Little Drummer Boy Challenge <span id="season-year"></span></p>
+      <h1>Will the drum get you?</h1>
+      <p class="lede">
+        One note of the song between Black Friday and the deadline and you are out. This estimates your odds
+        from where you are, what is around you, and how you spend the next few weeks.
+      </p>
+    </header>
+
+    <main>
+      <section class="hero card" aria-live="polite">
+        <div class="hero-main">
+          <p class="hero-label" id="hero-label"></p>
+          <p class="hero-number"><span id="hero-pct">–</span></p>
+          <p class="hero-range" id="hero-range"></p>
+          <p class="hero-verdict" id="hero-verdict"></p>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Time left</dt><dd id="stat-left">–</dd></div>
+          <div><dt>Biggest threat</dt><dd id="stat-threat">–</dd></div>
+          <div><dt>Location</dt><dd id="stat-place">Not set, assuming US average</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" id="where">
+        <h2>Where are you?</h2>
+        <p class="section-note">
+          Your position is used to pull nearby shops, restaurants, bars, gyms, churches and Christmas markets
+          from OpenStreetMap. It goes from your browser straight to OpenStreetMap and nowhere else.
+        </p>
+        <div class="loc-controls">
+          <button type="button" id="btn-locate" class="primary">Use my location</button>
+          <form id="search-form" class="search">
+            <label class="visually-hidden" for="search-input">City, address or postcode</label>
+            <input id="search-input" type="search" placeholder="City, address or postcode" autocomplete="off" />
+            <button type="submit">Search</button>
+          </form>
+          <label class="radius">Radius
+            <select id="radius">
+              <option value="500">500 m</option>
+              <option value="1000" selected>1 km</option>
+              <option value="2000">2 km</option>
+            </select>
+          </label>
+        </div>
+        <p class="status" id="loc-status" role="status"></p>
+        <div id="map" class="map" hidden></div>
+        <div class="map-legend" id="map-legend" hidden></div>
+        <div class="loc-results" id="loc-results" hidden>
+          <dl class="tiles" id="loc-tiles"></dl>
+          <div class="two-col">
+            <div>
+              <h3>Riskiest stops nearby</h3>
+              <p class="section-note">Chance a single typical visit knocks you out, today.</p>
+              <ol class="risk-list" id="risk-list"></ol>
+            </div>
+            <div>
+              <h3>What is around you</h3>
+              <table class="mix" id="mix-table"></table>
+            </div>
+          </div>
+        </div>
+        <div class="quick">
+          <h3>Walking in somewhere right now?</h3>
+          <div class="quick-row">
+            <label>Place <select id="quick-type"></select></label>
+            <label>Minutes <input id="quick-min" type="number" min="1" max="600" value="30" /></label>
+            <p class="quick-out" id="quick-out"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="habits">
+        <h2>Your next few weeks</h2>
+        <p class="section-note">Start from a profile, then adjust. Hours are per week from now until the deadline.</p>
+        <div class="presets" id="presets" role="group" aria-label="Profiles"></div>
+        <p class="preset-blurb" id="preset-blurb"></p>
+        <div id="sliders"></div>
+        <div class="rule-row">
+          <label>Deadline
+            <select id="end-rule">
+              <option value="official">Official: 11:59 pm on December 23</option>
+              <option value="christmasEve">House rule: through Christmas Eve</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="outlook">
+        <h2>Outlook</h2>
+        <div class="two-col charts">
+          <figure>
+            <figcaption>
+              <strong>Chance you are still in the game</strong>
+              <span>Line is the estimate; the band is the 80% range from uncertainty in the inputs.</span>
+            </figcaption>
+            <div class="chart" id="curve"></div>
+          </figure>
+          <figure>
+            <figcaption>
+              <strong>What gets you first</strong>
+              <span>Chance each source is the one that knocks you out. Bars add up to your total.</span>
+            </figcaption>
+            <div class="chart" id="bars"></div>
+          </figure>
+        </div>
+        <details>
+          <summary>Show the numbers as a table</summary>
+          <div class="table-wrap" id="data-table"></div>
+        </details>
+      </section>
+
+      <section class="card" id="share">
+        <h2>Send it to the family</h2>
+        <p class="section-note">The link carries your profile and location, so they see exactly what you see.</p>
+        <div class="share-row">
+          <label>Your name <input id="name" type="text" maxlength="30" placeholder="Optional" /></label>
+          <button type="button" id="btn-share" class="primary">Copy link</button>
+          <span class="status" id="share-status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card methods" id="methods">
+        <h2>How this works</h2>
+        <div id="methods-body"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+        Not affiliated with the <a href="https://littledrummerboychallenge.com/">Little Drummer Boy Challenge</a>.
+        For entertainment; no drummer boys were consulted.
+      </p>
+    </footer>
+    <div class="tooltip" id="tooltip" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
